@@ -21,7 +21,13 @@ from setuptools import find_packages
 from setuptools import setup
 
 version = '2.19.0'
-tf_version = '2.19.0'  # Major version.
+# Make TensorFlow version conditional based on Python version
+# Python 3.13 requires TensorFlow 2.20.0+, older versions use 2.19.0
+python_version = sys.version_info[:2]
+if python_version >= (3, 13):
+    tf_version = '2.20.0'  # Python 3.13+ requires TensorFlow 2.20.0+
+else:
+    tf_version = '2.19.0'  # Default version for Python < 3.13
 
 project_name = 'tf-models-official'
 
@@ -83,7 +89,9 @@ setup(
     author='Google Inc.',
     author_email='packages@tensorflow.org',
     url='https://github.com/tensorflow/models',
-    license='Apache 2.0',
+    classifiers=[
+        'License :: OSI Approved :: Apache Software License',
+    ],
     packages=find_packages(exclude=[
         'research*',
         'official.pip_package*',
